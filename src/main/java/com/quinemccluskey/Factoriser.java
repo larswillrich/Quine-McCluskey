@@ -1,19 +1,8 @@
 package com.quinemccluskey;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import java.util.regex.Pattern;
-
-import org.apache.commons.lang3.StringUtils;
-
-import com.google.common.base.Splitter;
 
 public class Factoriser {
 
@@ -25,8 +14,6 @@ public class Factoriser {
 	private static final String BLANK = " ";
 	private static final String EMPTY_STRING = "";
 
-	private static final String REGEX_GET_BRACKETS_AND_LOGICAL_EXP_CHARS = "[\\/|\\(|\\)|\\-|\\+|\\s]+";
-	private static final String SPACE_SIGN = " ";
 	public final static String TRUE_CONDITION_VALUE = "true";
 	public final static String FALSE_CONDITION_VALUE = "false";
 
@@ -236,35 +223,6 @@ public class Factoriser {
 		}
 	}
 
-	private static Set<String> extractCodesFromBuildability(String buildabilityCondition) {
-		Set<String> result = new HashSet<>();
-		if (buildabilityCondition == null) {
-			return result;
-		}
-		String newBuildabilityCondition = buildabilityCondition.replaceAll(REGEX_GET_BRACKETS_AND_LOGICAL_EXP_CHARS,
-				SPACE_SIGN);
-		List<String> splited = Arrays.asList(newBuildabilityCondition.split(SPACE_SIGN));
-		Iterator<String> iterator = splited.iterator();
-		while (iterator.hasNext()) {
-			String element = iterator.next();
-			if (element != null && !element.isEmpty() && !TRUE_CONDITION_VALUE.equals(element)
-					&& !FALSE_CONDITION_VALUE.equals(element)) {
-				result.add(element);
-			}
-		}
-		return result;
-	}
-
-	private static int getNumberOfCodes(String buildabilityCondition) {
-		if (buildabilityCondition == null) {
-			return 0;
-		}
-		String newBuildabilityCondition = buildabilityCondition.replaceAll(REGEX_GET_BRACKETS_AND_LOGICAL_EXP_CHARS,
-				SPACE_SIGN);
-		List<String> splited = Arrays.asList(newBuildabilityCondition.split(SPACE_SIGN));
-		return splited.size();
-	}
-
 	/**
 	 * This method removes only outer brackets. Also if there is a minus, the
 	 * possible
@@ -377,24 +335,6 @@ public class Factoriser {
 		}
 
 		return foundBrackets;
-	}
-
-	private static void analyseTerm(String term, int level) {
-		System.out.print(level + ".) length: " + term.length());
-		System.out.println(" number brackets: " + countBrackets(term));
-		Set<String> extractCodesFromBuildability = extractCodesFromBuildability(term);
-		System.out.print(extractCodesFromBuildability.size() + "/");
-		System.out.println(getNumberOfCodes(term));
-	}
-
-	private static int countBrackets(String term) {
-		String termWithoutBracket = term.substring(1, term.length() - 1);
-		List<String> contentOfBrackets = getContentOfBrackets(termWithoutBracket);
-		int brackets = 1;
-		for (String string : contentOfBrackets) {
-			brackets += countBrackets(string);
-		}
-		return brackets;
 	}
 
 	class Product {

@@ -21,7 +21,7 @@ repositories {
 
 dependencies {
     // Boolean expression parsing, simplification and DNF conversion
-    implementation 'com.bpodgursky:jbool_expressions:1.8'
+    implementation 'com.bpodgursky:jbool_expressions:1.24'
 
     // Utilities used by the expression helpers
     implementation 'org.apache.commons:commons-lang3:3.18.0'

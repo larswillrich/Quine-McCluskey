@@ -3,6 +3,7 @@
 
 plugins {
     id 'java-library'
+    id 'application'
     id 'eclipse'
 }
 
@@ -27,6 +28,10 @@ dependencies {
     implementation 'com.google.guava:guava:33.3.1-jre'
 
     testImplementation 'junit:junit:4.13.2'
+}
+
+application {
+    mainClass = 'com.quinemccluskey.Main'
 }
 
 test {
